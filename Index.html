@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sole Connect - Premium Sneakers</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: Arial, sans-serif; background: #0f0f0f; color: #fff;}
+        header {background: #000; padding: 20px; border-bottom: 2px solid #00ff88;}
+        .logo {font-size: 24px; font-weight: bold; color: #fff;}
+        .logo span {color: #00ff88;}
+        .container {max-width: 1200px; margin: 0 auto; padding: 20px;}
+        .hero {text-align: center; padding: 40px 20px; background: #1a1a1a; margin-bottom: 30px; border-radius: 8px;}
+        .hero h1 {font-size: 32px; margin-bottom: 10px;}
+        .nav {margin: 20px 0; text-align: center;}
+        .nav button {padding: 10px 20px; margin: 0 5px; background: #222; color: #fff; border: 1px solid #444; cursor: pointer; border-radius: 5px; font-weight: bold;}
+        .nav button.active {background: #00ff88; color: #000;}
+        .section-title {font-size: 24px; margin-bottom: 20px; color: #00ff88; font-weight: bold;}
+        .product-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; margin-bottom: 30px;}
+        .product-card {background: #1a1a1a; border: 1px solid #333; border-radius: 8px; overflow: hidden; text-align: center; transition: 0.2s;}
+        .product-card:hover {border-color: #00ff88; transform: translateY(-5px);}
+        .product-image {width: 100%; height: 150px; background: #2a2a2a; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;}
+        .product-image img {width: 100%; height: 100%; object-fit: contain; background: #2a2a2a;}
+        .badge {position: absolute; top: 5px; left: 5px; background: #ff4444; color: white; padding: 3px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; z-index: 2;}
+        .product-info {padding: 12px;}
+        .product-name {font-size: 13px; font-weight: bold; margin-bottom: 8px; min-height: 30px;}
+        .price {color: #00ff88; font-size: 16px; font-weight: bold; margin-bottom: 10px;}
+        .cop-btn {width: 90%; padding: 8px; background: #00ff88; color: #000; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px; margin: 0 auto 8px;}
+        .cop-btn:hover {background: #00dd77;}
+        .page {display: none;}
+        .page.active {display: block;}
+        footer {text-align: center; padding: 20px; background: #000; border-top: 1px solid #00ff88; margin-top: 30px; font-size: 12px;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SOLE<span>CONNECT</span></div>
+        <p style="margin-top: 5px; font-size: 12px; color: #ccc;">Premium Sneakers by Om Thakkar</p>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>16 PAIRS</h1>
+            <p style="color: #ccc; font-size: 14px;">Nike • Jordan • Adidas • Puma | Under ₹5,000</p>
+        </div>
+
+        <div class="nav">
+            <button class="active" onclick="showPage('page1', this)">Page 1</button>
+            <button onclick="showPage('page2', this)">Page 2</button>
+        </div>
+
+        <!-- PAGE 1 -->
+        <div id="page1" class="page active">
+            <h2 class="section-title">🔥 Hype Drop (Page 1)</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Parra</span>
+                        <img src="parra.jpg" alt="Nike SB Dunk Low Parra">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Nike SB Dunk Low Parra</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Nike SB Dunk Low Parra - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Travis</span>
+                        <img src="travis.jpg" alt="Jordan 1 Low Travis Scott">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">J1 Low Travis Scott</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Jordan 1 Low Travis Scott - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">J4</span>
+                        <img src="j4.jpg" alt="Jordan 4 Military Black">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">J4 Military Black</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Jordan 4 Military Black - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Panda</span>
+                        <img src="panda.jpg" alt="Nike Dunk Low Panda">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Dunk Low Panda</div>
+                        <div class="price">₹4,995</div>
+                        <button class="cop-btn" onclick="order('Nike Dunk Panda - ₹4,995')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Samba</span>
+                        <img src="samba.jpg" alt="Adidas Samba OG White">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Samba OG White</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Adidas Samba - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Suede</span>
+                        <img src="suede.jpg" alt="Puma Suede Classic XXI">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Suede Classic XXI</div>
+                        <div class="price">₹4,499</div>
+                        <button class="cop-btn" onclick="order('Puma Suede - ₹4,499')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">J1H</span>
+                        <img src="j1high.jpg" alt="Jordan 1 High Bred Toe">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">J1 High Bred Toe</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Jordan 1 High Bred Toe - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">AF1</span>
+                        <img src="af1.jpg" alt="Nike AF1 Shadow">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">AF1 Low Shadow</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Nike AF1 Low Shadow - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="page">
+            <h2 class="section-title">⭐ Classic Collection (Page 2)</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Icon</span>
+                        <img src="superstar.jpg" alt="Adidas Superstar Black White">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Superstar Black White</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Adidas Superstar - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Max90</span>
+                        <img src="airmax90.jpg" alt="Nike Air Max 90 Grey">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Air Max 90 Grey</div>
+                        <div class="price">₹4,999</div>
+                        <button class="cop-btn" onclick="order('Nike Air Max 90 - ₹4,999')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Nitro</span>
+                        <img src="nitro.jpg" alt="Puma Velocity Nitro 2">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Velocity Nitro 2</div>
+                        <div class="price">₹4,499</div>
+                        <button class="cop-btn" onclick="order('Puma Velocity Nitro 2 - ₹4,499')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Forum</span>
+                        <img src="forum.jpg" alt="Adidas Forum Low White">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Forum Low White</div>
+                        <div class="price">₹4,799</div>
+                        <button class="cop-btn" onclick="order('Adidas Forum Low - ₹4,799')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Court</span>
+                        <img src="court.jpg" alt="Nike Court Vision Low">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Court Vision Low</div>
+                        <div class="price">₹3,695</div>
+                        <button class="cop-btn" onclick="order('Nike Court Vision Low - ₹3,695')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">J1L</span>
+                        <img src="j1low.jpg" alt="Jordan 1 Low Panda">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">J1 Low Panda</div>
+                        <div class="price">₹4,800</div>
+                        <button class="cop-btn" onclick="order('Jordan 1 Low Panda - ₹4,800')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Gazelle</span>
+                        <img src="gazelle.jpg" alt="Adidas Gazelle Indoor Red">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Gazelle Indoor Red</div>
+                        <div class="price">₹4,599</div>
+                        <button class="cop-btn" onclick="order('Adidas Gazelle Indoor - ₹4,599')">Cop Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="badge">Run</span>
+                        <img src="downshifter.jpg" alt="Nike Downshifter 13">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Downshifter 13</div>
+                        <div class="price">₹2,895</div>
+                        <button class="cop-btn" onclick="order('Nike Downshifter 13 - ₹2,895')">Cop Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sole Connect | Curated by Om Thakkar</p>
+        <p>Premium Sneakers | Fast Shipping Across India</p>
+    </footer>
+
+    <script>
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+        
+        function order(product) {
+            const phone = "919537163852"; // change to your real WhatsApp number
+            const msg = `Hi Om, I want to buy: ${product} from Sole Connect. Is it available?`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+              </html>
